@@ -1,17 +1,20 @@
-# אתר מוריד השירים — 10.17
+# אתר מוריד השירים — גרסה 10.17
+האתר הציבורי הקבוע: https://hanyna.github.io/morid/
+שירות הנתונים ב-Vercel: https://morid-website-preview.vercel.app/api/website-info
+תצוגת Vercel נוספת: https://morid-website-preview.vercel.app/
 
-ענף פיתוח בלבד; אין לפרוס על האתר הקיים עד בדיקת תצוגה.
-
-- מקור הגרסה: version.json, כתובות ההורדה נבדקות מול שם גרסה ותבנית GitHub ידועה.
-- Vercel: morid-website-preview; בשלב זה תמונות, גופנים ומדריכים קיימים מגיעים מאתר GitHub Pages.
+## מבנה
+- האתר הקבוע ומדריכיו מוגשים מ-GitHub Pages. קישורי ההורדה נלקחים מ-version.json ויש גיבוי סטטי מאומת לגרסה 10.17.
+- Vercel מחזיק את שירות הנתונים הציבורי ומראה נוספת של דף הבית. מדריכים, תמונות וגופנים נשארים במקור. מראה Vercel מוגדרת noindex כדי לא לפצל קידום במנועי חיפוש.
 - Supabase: morid-website, טבלת website_notices לקריאה ציבורית של הודעות מפורסמות בלבד. למבקרים אין הרשאות כתיבה או מחיקה.
-- משתני סביבה ב-Vercel בלבד: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY (מפתח ציבורי, לא service_role).
-- ה-API מחזיר ספירת הורדות קבצים מ-GitHub ולא ספירת משתמשים ייחודיים; בבעיה מול שירות חיצוני אין מספר דמה.
-- דיווח תקלות בשלב זה במייל. אין עדיין קליטת לוגים, חשבונות בודקים או מנהל תמיכה מקוון. לא שולחים נתוני מחשב אוטומטית.
-- Vercel מוגדר noindex לסביבת התצוגה. להסיר בעת מעבר מאושר לייצור.
+- משתני סביבה: SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY. לעולם לא להכניס service_role או סודות לקוד.
+- API מאפשר קריאה מאתר המקור באמצעות CORS; ספירת הורדות הקבצים מגיעה מ-GitHub, אינה מספר המשתמשים הייחודיים.
+- דיווח תקלות בשלב זה במייל; אין עדיין קליטת לוגים אוטומטית.
+
+## בדיקות
+כל עשרת דפי ה-HTML הוגדרו lang=he ו-dir=rtl. נבדקו עוגנים פנימיים, מזהים כפולים, קישורי מתקינים ודקדוק JavaScript. בדיקת דפדפן לפריסת דף הבית ברוחבי 390, 760, 1363 פיקסלים; תפריט נייד נפתח ונסגר. אין גלישה אופקית בפריסות שנבדקו. ה-API ומסד הנתונים מספקים נתונים אמיתיים, ולא נבדקה בפועל הורדה ברשת מסוננת.
 
 ## SQL
-
 ```sql
 create table public.website_notices (
   slug text primary key check (char_length(slug) between 1 and 80),
@@ -26,4 +29,5 @@ grant select on public.website_notices to anon, authenticated;
 create policy "Public can read published notices" on public.website_notices for select to anon, authenticated using (published);
 insert into public.website_notices(slug,title,body,published) values
 ('release-10-17','גרסה 10.17 זמינה','שיפורים ברשתות מסוננות, המשך הורדות אוטומטי, אזור חדש מהערוצים שלך ותמיכה במספר משתמשי Windows.',true);
+
 ```
