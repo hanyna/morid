@@ -70,7 +70,7 @@
     { "@type": "Question", "name": "צריך להתקין עוד תוכנות?",
       "acceptedAnswer": { "@type": "Answer", "text": "לא. כל מה שהתוכנה צריכה כלול בקובץ ההתקנה, והכלים מתעדכנים לבד." } },
     { "@type": "Question", "name": "חלונות מציג אזהרה בהתקנה. מה עושים?",
-      "acceptedAnswer": { "@type": "Answer", "text": "זו אזהרה רגילה לתוכנות של מפתחים עצמאיים. לוחצים על 'מידע נוסף' ואז על 'הפעל בכל זאת'." } },
+      "acceptedAnswer": { "@type": "Answer", "text": "יש לוודא שהקובץ הגיע ממאגר הגרסאות הרשמי ושהוא תואם לערך האימות. במקרה של אזהרה לא צפויה יש לפנות לתמיכה." } },
     { "@type": "Question", "name": "כבר יש לי את התוכנה. איך מעדכנים?",
       "acceptedAnswer": { "@type": "Answer", "text": "התוכנה מודיעה בעצמה כשיש גרסה חדשה ומעדכנת בלחיצה. אפשר גם להוריד את קובץ העדכון מדף הגרסאות." } }
   ]
@@ -377,6 +377,42 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
 .notice-card{padding:18px 22px;background:var(--panel);border-inline-start:3px solid var(--gold);border-radius:12px}
 .notice-card h3,.notice-card p{margin:0}.notice-card p{margin-top:5px;color:var(--muted)}
 @media(max-width:640px){.download-grid,.support-grid{grid-template-columns:1fr}.download-choice{padding:20px 14px}}
+
+
+/* Mobile navigation: remains usable without JavaScript. */
+.mobile-nav{display:none}
+.mobile-nav summary{display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;list-style:none;padding:10px 12px;background:var(--panel);border:1px solid var(--rule-2);border-radius:10px;color:var(--text);font-size:14px;font-weight:700;white-space:nowrap}
+.mobile-nav summary::-webkit-details-marker{display:none}
+.mobile-nav summary::before{content:"☰";font-size:17px;line-height:1}
+.mobile-nav[open] summary::before{content:"×"}
+.mobile-nav nav{position:absolute;inset-inline:12px;top:calc(100% + 8px);display:flex!important;flex-direction:column;gap:0!important;margin:0!important;padding:8px;max-height:75vh;overflow:auto;background:var(--panel);border:1px solid var(--rule-2);border-radius:14px;box-shadow:0 18px 44px -16px #000}
+.mobile-nav:not([open]) nav{display:none!important}
+.mobile-nav nav a{padding:12px 14px;border-radius:8px;text-align:start}
+.mobile-nav nav a:hover,.mobile-nav nav a:focus-visible{background:var(--ink-2);color:var(--text)}
+.mobile-nav summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:980px){
+  .top .wrap{gap:12px}.top .brand{white-space:nowrap;min-width:0}
+  .mobile-nav{display:block;margin-inline-start:auto}
+  .top .mini{margin-inline-start:0;flex-shrink:0}
+}
+@media(max-width:420px){
+  .top .wrap{gap:8px;padding-inline:12px}
+  .top .brand{font-size:17px;gap:6px;overflow:hidden;white-space:nowrap}
+  .top .brand img{width:28px;height:28px;flex:none}
+  .top .mini{padding:10px 10px;font-size:14px}
+  .mobile-nav summary{padding:9px 10px}
+}
+@media(max-width:350px){.mobile-nav summary span{display:none}.mobile-nav summary{min-width:38px}}
+
+.download-choice a{width:min(100%,240px);min-height:59px}
+.secondary-download{background:transparent;color:var(--gold-hi);border:1px solid var(--gold);box-shadow:none}
+.secondary-download:hover{background:rgba(226,184,102,.10);box-shadow:none}
+.download-meta#installerSize,.download-meta#updateSize{direction:ltr;unicode-bidi:isolate}
+.reveal{opacity:1;transform:none}.reveal.in{animation:reveal-enter .35s ease-out}
+@keyframes reveal-enter{from{opacity:.8;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal.in{animation:none}}
+@media(max-width:620px){.download-choice a{width:100%}.download-grid,.support-grid{margin:18px auto}.download-choice{gap:12px}.compare{min-width:480px}}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "מוריד השירים – סיור קצר בתוכנה", "description": "סיור של 45 שניות במוריד השירים: הורדת שיר מיוטיוב מקישור, תור ההורדות ומגן התוכן, חיפוש בערוצים המאושרים, הורדת פלייליסט, חיתוך צלצול והתוסף לכרום.", "thumbnailUrl": "https://hanyna.github.io/morid/shots/tour-poster.jpg", "contentUrl": "https://hanyna.github.io/morid/shots/tour.mp4", "uploadDate": "2026-11-18T12:00:00+02:00", "duration": "PT45S", "inLanguage": "he"}</script>
 </head>
@@ -418,6 +454,15 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
       <a href="#support">תמיכה</a>
       <a href="#faq">שאלות נפוצות</a>
     </nav>
+    <details class="mobile-nav"><summary aria-label="תפריט ניווט"><span>תפריט</span></summary><nav aria-label="ניווט במסך קטן">
+      <a href="#shield">המגן</a>
+      <a href="#features">יכולות</a>
+      <a href="#extension">תוסף לכרום</a>
+      <a href="#compare">השוואה</a>
+      <a href="madrich/">מדריכים</a>
+      <a href="#support">תמיכה</a>
+      <a href="#faq">שאלות נפוצות</a>
+    </nav></details>
     <a class="mini dl-link" href="https://github.com/hanyna/morid/releases/download/v10.17/morid_setup_10.17.exe"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>הורדה</a>
   </div>
 </header>
@@ -435,7 +480,7 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
         <div class="cta">
           <a class="btn dl-link" href="https://github.com/hanyna/morid/releases/download/v10.17/morid_setup_10.17.exe">
             <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
-            <span>הורדה חינם למחשב<small>גרסה <span class="ver-n">10.17</span> · Windows 10 ו-11</small></span>
+            <span>הורדה חינם למחשב<small>גרסה <span class="ver-n">10.17</span> · <bdi dir="ltr">Windows 10 / 11</bdi></small></span>
           </a>
           <a class="ghost" href="#download">כבר מותקן? קובץ עדכון</a>
         </div>
@@ -456,7 +501,7 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
           </div>
         </button>
         <div class="float f2" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg><span><b>המגן פעיל</b><small>כל הורדה נבדקת</small></span></div>
-        <div class="float f1" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg><span><b>1,800+ ערוצים</b><small>בחיפוש המאושר</small></span></div>
+        <div class="float f1" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg><span><b><bdi dir="ltr">1,800+</bdi> ערוצים</b><small>בחיפוש המאושר</small></span></div>
       </div>
     </div>
   </div>
@@ -466,7 +511,7 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
     <div class="wrap">
       <ul>
         <li><b>₪0</b><span>בלי מנוי ובלי תשלום</span></li>
-        <li><b>1,800+</b><span>ערוצים מאושרים בחיפוש</span></li>
+        <li><b><bdi dir="ltr">1,800+</bdi></b><span>ערוצים מאושרים בחיפוש</span></li>
         <li><b>320</b><span>קילו-ביט, איכות MP3 מרבית</span></li>
         <li><b>100%</b><span>מההורדות עוברות במגן</span></li>
       </ul>
@@ -718,7 +763,7 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
         <details><summary>אפשר להוריד פלייליסט שלם?</summary><p>כן. מדביקים קישור לפלייליסט, בוחרים אילו שירים להוריד, והם נשמרים בתיקייה בשם הפלייליסט, ממוספרים לפי הסדר.</p></details>
         <details><summary>באילו פורמטים אפשר להוריד?</summary><p>שמע ב-MP3 באיכות לבחירה עד 320 קילו-ביט, וסרטונים ב-MP4 שמתנגנים בכל מחשב, ועוד פורמטים נוספים.</p></details>
         <details><summary>צריך להתקין עוד תוכנות?</summary><p>לא. כל מה שהתוכנה צריכה כלול בקובץ ההתקנה, והכלים מתעדכנים לבד.</p></details>
-        <details><summary>חלונות מציג אזהרה בהתקנה. מה עושים?</summary><p>זו אזהרה רגילה לתוכנות של מפתחים עצמאיים. לוחצים על „מידע נוסף” ואז על „הפעל בכל זאת”.</p></details>
+        <details><summary>חלונות מציג אזהרה בהתקנה. מה עושים?</summary><p>יש לוודא שהקובץ הגיע ממאגר הגרסאות הרשמי ושהוא תואם לערך האימות. אם האזהרה אינה צפויה או אם אינכם בטוחים, אל תפעילו את הקובץ ופנו לתמיכה.</p></details>
         <details><summary>כבר יש לי את התוכנה. איך מעדכנים?</summary><p>התוכנה מודיעה בעצמה כשיש גרסה חדשה ומעדכנת בלחיצה. אפשר גם להוריד את קובץ העדכון מ<a href="https://github.com/hanyna/morid/releases/latest">דף הגרסאות</a>.</p></details>
       </div>
     </div>
@@ -750,16 +795,15 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
         </article>
         <article class="download-choice">
           <h3>עדכון לגרסה <span class="ver-n">10.17</span></h3><p>למי שהתוכנה כבר מותקנת במחשב.</p>
-          <a class="ghost update-link" href="https://github.com/hanyna/morid/releases/download/v10.17/morid_update_10.17.exe">הורדת עדכון</a>
+          <a class="btn secondary-download update-link" href="https://github.com/hanyna/morid/releases/download/v10.17/morid_update_10.17.exe"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>הורדת עדכון</a>
           <span id="updateSize" class="download-meta" hidden></span>
         </article>
       </div>
-      <p class="download-meta">גרסה <b class="ver-n">10.17</b> · Windows 10 ו-11 · עברית</p>
+      <p class="download-meta">גרסה <b class="ver-n">10.17</b> · <bdi dir="ltr">Windows 10 / 11</bdi> · עברית</p>
       <p id="downloadStats" class="download-meta" hidden></p>
       <p><a class="release-link" href="https://github.com/hanyna/morid/releases/tag/v10.17">פרטי הגרסה והקבצים הרשמיים ב-GitHub</a></p>
       <details class="checks"><summary>אימות הקבצים (SHA-256)</summary><p>להשוואה מול הקבצים שהורדתם מהמקור הרשמי:</p><div>מתקין <code id="installerHash" dir="ltr">aea3e966c149511de1959ed6d6057ac86aa65da74c0915d66125f4902de571fe3</code></div><div>עדכון <code id="updateHash" dir="ltr">ab74c9aef63b5cba5ed5c503f2ffc812849119b8da89da33d67776b824ac02d7</code></div></details>
       <p class="warn"><b>בדיקת אבטחה:</b> הורידו רק ממאגר הגרסאות הרשמי. במקרה שאזהרת אבטחה אינה צפויה או שהקובץ אינו תואם לערך האימות, אל תפעילו אותו ופנו לתמיכה.</p>
-      <img src="shots/smartscreen.jpg" alt="החלון הכחול של Windows: לוחצים על מידע נוסף ואז על הפעל בכל זאת" width="1000" height="431" loading="lazy" style="display:block;width:100%;max-width:620px;height:auto;margin:14px auto 0;border-radius:12px">
     </div>
   </section>
 </main>
@@ -803,7 +847,7 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
     if(!info || info.version!==currentVersion || !info.assets)return;
     ["installer","update"].forEach(function(k){
       var a=info.assets[k],el=document.getElementById(k+"Size");
-      if(a && Number.isFinite(a.size) && a.size>0){el.textContent=(a.size/1048576).toFixed(1)+" מ״ב";el.hidden=false;}
+      if(a && Number.isFinite(a.size) && a.size>0){el.textContent=(a.size/1000000).toFixed(2)+" MB";el.hidden=false;}
     });
     var a=info.assets.installer,b=info.assets.update;
     if(a && b && Number.isInteger(a.downloads) && Number.isInteger(b.downloads) && a.downloads>=0 && b.downloads>=0){
@@ -834,6 +878,9 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
     });
   });
 
+  // Mobile menu closes on selection and Escape.
+  var mobileMenu=document.querySelector(".mobile-nav");
+  if(mobileMenu){mobileMenu.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){mobileMenu.open=false;});});mobileMenu.addEventListener("keydown",function(e){if(e.key==="Escape"){mobileMenu.open=false;mobileMenu.querySelector("summary").focus();}});}
   // קו מתחת לכותרת בגלילה
   var top = document.getElementById('top');
   addEventListener('scroll', function(){ top.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
