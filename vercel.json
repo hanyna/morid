@@ -11,10 +11,6 @@
       "destination": "https://hanyna.github.io/morid/shots/:path*"
     },
     {
-      "source": "/madrich/:path*",
-      "destination": "https://hanyna.github.io/morid/madrich/:path*"
-    },
-    {
       "source": "/logo.png",
       "destination": "https://hanyna.github.io/morid/logo.png"
     },
@@ -64,6 +60,18 @@
           "value": "noindex, nofollow"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/madrich",
+      "destination": "https://hanyna.github.io/morid/madrich/",
+      "permanent": false
+    },
+    {
+      "source": "/madrich/:path*",
+      "destination": "https://hanyna.github.io/morid/madrich/:path*",
+      "permanent": false
     }
   ]
 }
