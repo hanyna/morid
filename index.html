@@ -822,8 +822,9 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
   }
   function getJson(url){return fetch(url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw Error("unavailable");return r.json();});}
   getJson("version.json").then(syncRelease).catch(function(){}).finally(function(){
-    // Vercel backend is optional on the original GitHub Pages deployment.
-    getJson("api/website-info").then(function(info){showStats(info);showNotices(info.notices);}).catch(function(){
+    // The canonical GitHub Pages site reads the public Vercel backend; Vercel itself uses a same-origin API.
+    var infoUrl=location.hostname==="hanyna.github.io"?"https://morid-website-preview.vercel.app/api/website-info":"api/website-info";
+    getJson(infoUrl).then(function(info){showStats(info);showNotices(info.notices);}).catch(function(){
       getJson("https://api.github.com/repos/hanyna/morid/releases/latest").then(function(rel){
         if(!rel || !Array.isArray(rel.assets))return;
         var out={version:String(rel.tag_name||"").replace(/^v/,""),assets:{}};
