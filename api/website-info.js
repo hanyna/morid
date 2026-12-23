@@ -5,6 +5,8 @@ async function json(url,headers){
   return r.json();
 }
 module.exports=async function(req,res){
+  // This endpoint returns public data only. Allow the canonical site to read it across origins.
+  res.setHeader("Access-Control-Allow-Origin","https://hanyna.github.io");
   if(req.method!=="GET"){res.setHeader("Allow","GET");return res.status(405).json({error:"method_not_allowed"});}
   const info={version:null,assets:{},notices:[]};
   const github=json("https://api.github.com/repos/hanyna/morid/releases/latest",{"Accept":"application/vnd.github+json","User-Agent":"morid-website"});
