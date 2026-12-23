@@ -89,7 +89,12 @@
       <a href="/morid/madrich/" aria-current="page">מדריכים</a>
       <a href="/morid/#faq">שאלות נפוצות</a>
     </nav>
-    <a class="mini dl-link" href="https://github.com/hanyna/morid/releases/download/v10.16/morid_setup_10.16.exe"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>הורדה</a>
+    <details class="mobile-nav"><summary aria-label="תפריט ניווט"><span>תפריט</span></summary><nav aria-label="ניווט במסך קטן">
+      <a href="/morid/#features">יכולות</a>
+      <a href="/morid/madrich/" aria-current="page">מדריכים</a>
+      <a href="/morid/#faq">שאלות נפוצות</a>
+    </nav></details>
+    <a class="mini dl-link" href="https://github.com/hanyna/morid/releases/download/v10.17/morid_setup_10.17.exe"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>הורדה</a>
   </div>
 </header>
 
@@ -103,7 +108,7 @@
       <img src="/morid/logo.png" alt="" width="72" height="72">
       <h2>מוריד השירים</h2>
       <p>תוכנה חינמית בעברית להורדת שירים מיוטיוב למחשב, עם מגן תוכן שעובד תמיד.</p>
-      <a class="btn dl-link" href="https://github.com/hanyna/morid/releases/download/v10.16/morid_setup_10.16.exe"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span>הורדה חינם למחשב<small>Windows 10 ו-11</small></span></a>
+      <a class="btn dl-link" href="https://github.com/hanyna/morid/releases/download/v10.17/morid_setup_10.17.exe"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span>הורדה חינם למחשב<small><bdi dir="ltr">Windows 10 / 11</bdi></small></span></a>
     </div>
 </main>
 <footer>
@@ -123,10 +128,13 @@
   </div>
 </footer>
 <script>
-// הקישור להורדה מתעדכן לבד לגרסה האחרונה
-fetch('https://api.github.com/repos/hanyna/morid/releases/latest').then(function(r){return r.ok?r.json():null})
- .then(function(rel){ if(!rel||!rel.assets)return; var a=rel.assets.find(function(x){return /^morid_setup_.*\.exe$/i.test(x.name)}); if(!a)return;
-  document.querySelectorAll('.dl-link').forEach(function(el){el.href=a.browser_download_url}); }).catch(function(){});
+// Use the canonical release manifest, with the verified 10.17 links as a fallback.
+fetch('/morid/version.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():null;})
+.then(function(v){if(!v||typeof v.version!=="string"||!/^\d+\.\d+(?:\.\d+)?$/.test(v.version))return;
+var expected="https://github.com/hanyna/morid/releases/download/v"+v.version+"/morid_setup_"+v.version+".exe";
+if(v.installer!==expected)return;document.querySelectorAll(".dl-link").forEach(function(a){a.href=expected;});}).catch(function(){});
+var mobileMenu=document.querySelector(".mobile-nav");
+if(mobileMenu){mobileMenu.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){mobileMenu.open=false;});});mobileMenu.addEventListener("keydown",function(e){if(e.key==="Escape"){mobileMenu.open=false;mobileMenu.querySelector("summary").focus();}});}
 </script>
 </body>
 </html>
