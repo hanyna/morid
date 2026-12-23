@@ -1,0 +1,69 @@
+{
+  "framework": null,
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/fonts/:path*",
+      "destination": "https://hanyna.github.io/morid/fonts/:path*"
+    },
+    {
+      "source": "/shots/:path*",
+      "destination": "https://hanyna.github.io/morid/shots/:path*"
+    },
+    {
+      "source": "/madrich/:path*",
+      "destination": "https://hanyna.github.io/morid/madrich/:path*"
+    },
+    {
+      "source": "/logo.png",
+      "destination": "https://hanyna.github.io/morid/logo.png"
+    },
+    {
+      "source": "/og.png",
+      "destination": "https://hanyna.github.io/morid/og.png"
+    },
+    {
+      "source": "/favicon.ico",
+      "destination": "https://hanyna.github.io/morid/favicon.ico"
+    },
+    {
+      "source": "/favicon-48.png",
+      "destination": "https://hanyna.github.io/morid/favicon-48.png"
+    },
+    {
+      "source": "/favicon-96.png",
+      "destination": "https://hanyna.github.io/morid/favicon-96.png"
+    },
+    {
+      "source": "/icon-192.png",
+      "destination": "https://hanyna.github.io/morid/icon-192.png"
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "destination": "https://hanyna.github.io/morid/apple-touch-icon.png"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
