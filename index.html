@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://hanyna.github.io/morid/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#0C0D10">
+<meta name="website-revision" content="2026-12-29">
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
@@ -413,6 +414,39 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
 @media(prefers-reduced-motion:reduce){.reveal.in{animation:none}}
 @media(max-width:620px){.download-choice a{width:100%}.download-grid,.support-grid{margin:18px auto}.download-choice{gap:12px}.compare{min-width:480px}}
 
+
+/* Site refresh: fast paths, searchable help and accessible support. */
+.shield-grid,.hero-grid,.feature,.news{min-width:0}
+.shield-grid>*,.hero-grid>*,.feature>*,.news>*{min-width:0}
+.layers li{grid-template-columns:44px minmax(0,1fr)}
+.layers h3,.layers p,.blocked .msg>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:420px){.shield-grid,.hero-grid,.feature,.news{grid-template-columns:minmax(0,1fr)}.blocked .row{padding:10px;gap:8px}.blocked .row .st{padding:3px 6px}.blocked .msg{padding:12px;gap:8px}.layers li{padding:14px;gap:4px 10px}}
+[hidden]{display:none!important}
+.quick-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.quick-nav a{border:1px solid var(--rule-2);border-radius:10px;padding:9px 14px;text-decoration:none;color:var(--text);font-size:14px;font-weight:600}
+.quick-nav a:hover{border-color:var(--gold);color:var(--gold-hi)}
+.help-search{max-width:780px;margin:0 auto 22px;text-align:start}
+.help-search label,.support-form label{display:block;font-weight:700;margin:0 0 7px;color:var(--text)}
+.search-row{display:flex;gap:8px;align-items:center}
+.search-row input,.support-form select,.support-form textarea{color:var(--text);background:var(--ink-2);border:1px solid var(--rule-2);border-radius:11px;padding:11px 14px;font:inherit;min-width:0;width:100%;color-scheme:dark}
+.search-row input::placeholder,.support-form textarea::placeholder{color:var(--muted)}
+.search-row input:focus,.support-form select:focus,.support-form textarea:focus{outline:2px solid var(--gold);outline-offset:2px}
+.small-action{flex:none;border:1px solid var(--rule-2);border-radius:10px;background:var(--panel);color:var(--gold-hi);padding:9px 13px;cursor:pointer;font:inherit;font-size:14px}
+.small-action:hover{border-color:var(--gold)}
+.small-action:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.help-count{margin:6px 0 0;color:var(--muted);font-size:14px;min-height:22px}
+.help-empty{margin:0 auto 20px;text-align:center;color:var(--muted)}
+.support-form{max-width:850px;margin:24px auto 0;border:1px solid var(--rule);padding:24px;border-radius:18px;background:var(--panel);text-align:start}
+.support-form h3{margin:0 0 6px;font-size:24px}.support-form p{margin:0 0 18px;color:var(--muted)}
+.support-form select{margin-bottom:16px}.support-form textarea{resize:vertical;min-height:105px;margin-bottom:12px}
+.support-form .actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.support-form .btn{width:auto;min-height:48px;padding:10px 18px;font-size:16px}
+.support-form .form-status{margin:8px 0 0;min-height:24px;font-size:14px}.support-form .privacy-note{font-size:13px;margin-top:9px;margin-bottom:0}
+.checks .hash-row{margin:10px 0 18px}.checks .hash-row header{display:flex;justify-content:space-between;align-items:center;gap:8px}.checks .hash-row code{margin:7px 0 0;text-align:left;user-select:all}
+.release-status{font-size:14px;color:var(--muted);margin:4px 0 10px}
+.release-status a{color:var(--gold)}
+.download-meta .count-split{display:block;font-size:13px;margin-top:2px}
+@media(max-width:620px){.quick-nav{gap:7px}.quick-nav a{padding:8px 11px}.support-form{padding:18px 15px}.support-form .actions>*{width:100%;text-align:center}.search-row .small-action{padding:10px}.checks{padding:13px 14px}}
+
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "מוריד השירים – סיור קצר בתוכנה", "description": "סיור של 45 שניות במוריד השירים: הורדת שיר מיוטיוב מקישור, תור ההורדות ומגן התוכן, חיפוש בערוצים המאושרים, הורדת פלייליסט, חיתוך צלצול והתוסף לכרום.", "thumbnailUrl": "https://hanyna.github.io/morid/shots/tour-poster.jpg", "contentUrl": "https://hanyna.github.io/morid/shots/tour.mp4", "uploadDate": "2026-11-18T12:00:00+02:00", "duration": "PT45S", "inLanguage": "he"}</script>
 </head>
@@ -450,7 +484,7 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
       <a href="#features">יכולות</a>
       <a href="#extension">תוסף לכרום</a>
       <a href="#compare">השוואה</a>
-      <a href="https://hanyna.github.io/morid/madrich/">מדריכים</a>
+      <a href="#guides">מדריכים</a>
       <a href="#support">תמיכה</a>
       <a href="#faq">שאלות נפוצות</a>
     </nav>
@@ -459,11 +493,11 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
       <a href="#features">יכולות</a>
       <a href="#extension">תוסף לכרום</a>
       <a href="#compare">השוואה</a>
-      <a href="https://hanyna.github.io/morid/madrich/">מדריכים</a>
+      <a href="#guides">מדריכים</a>
       <a href="#support">תמיכה</a>
       <a href="#faq">שאלות נפוצות</a>
     </nav></details>
-    <a class="mini dl-link" href="https://github.com/hanyna/morid/releases/download/v10.17/morid_setup_10.17.exe"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>הורדה</a>
+    <a class="mini" href="#download"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>הורדה</a>
   </div>
 </header>
 
@@ -484,6 +518,7 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
           </a>
           <a class="ghost" href="#download">כבר מותקן? קובץ עדכון</a>
         </div>
+        <nav class="quick-nav" aria-label="קישורים שימושיים"><a href="#how">מדריך התחלה</a><a href="#guides">חיפוש מדריך</a><a href="#support">עזרה בתקלה</a></nav>
         <ul class="facts" aria-label="בקצרה">
           <li>חינם לגמרי</li>
           <li>בעברית מלאה</li>
@@ -736,7 +771,8 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
         <h2>איך עושים את זה?</h2>
         <p class="intro">הסברים קצרים, צעד אחר צעד, לשאלות שהכי הרבה אנשים שואלים.</p>
       </div>
-      <ul class="guides reveal">
+      <div class="help-search" id="guideSearchBox" hidden><label for="guideSearch">חיפוש במדריכים</label><div class="search-row"><input type="search" id="guideSearch" placeholder="למשל: נטפרי, נגן, MP3" autocomplete="off" maxlength="100" aria-controls="guideResults"><button type="button" class="small-action" id="guideClear">ניקוי</button></div><p id="guideCount" class="help-count" role="status"></p></div><p class="help-empty" id="guideEmpty" hidden>לא נמצאו תוצאות. נסו מילה אחרת, או <a href="#support">פנו לתמיכה</a>.</p>
+      <ul class="guides reveal" id="guideResults">
         <li><a href="https://hanyna.github.io/morid/madrich/netfree/"><svg class="ic" aria-hidden="true"><use href="#i-net"/></svg><b>איך להוריד שירים בנטפרי ורימון</b><span>מה קורה כשהסינון חוסם סרטון, ואיך מבקשים אישור.</span></a></li>
         <li><a href="https://hanyna.github.io/morid/madrich/playlist/"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><b>איך להוריד פלייליסט שלם</b><span>בוחרים שירים, ומקבלים תיקייה מסודרת לפי הסדר.</span></a></li>
         <li><a href="https://hanyna.github.io/morid/madrich/mp3/"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><b>איך להוריד שיר כ-MP3</b><span>ואיזו איכות לבחור, מ-128 ועד 320.</span></a></li>
@@ -754,7 +790,8 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
   <section id="faq">
     <div class="wrap">
       <div class="head-c reveal"><span class="eyebrow">שאלות נפוצות</span><h2>שאלות ותשובות</h2></div>
-      <div class="faq">
+      <div class="help-search" id="faqSearchBox" hidden><label for="faqSearch">חיפוש בשאלות ותשובות</label><div class="search-row"><input type="search" id="faqSearch" placeholder="למשל: התקנה, עדכון, פלייליסט" autocomplete="off" maxlength="100" aria-controls="faqResults"><button type="button" class="small-action" id="faqClear">ניקוי</button></div><p id="faqCount" class="help-count" role="status"></p></div><p class="help-empty" id="faqEmpty" hidden>לא נמצאו תוצאות. נסו מילה אחרת, או <a href="#support">פנו לתמיכה</a>.</p>
+      <div class="faq" id="faqResults">
         <details><summary>איך מורידים שיר מיוטיוב למחשב?</summary><p>מתקינים את מוריד השירים, מעתיקים את הקישור של השיר מיוטיוב ומדביקים אותו בתוכנה, בוחרים MP3 או MP4 ולוחצים הורד. השיר נשמר בתיקיית ההורדות.</p></details>
         <details><summary>איך מתקינים את התוסף לכרום?</summary><p>קודם מתקינים את התוכנה מוריד השירים. אחר כך נכנסים ל<a href="https://chromewebstore.google.com/detail/liddgbajcfnnffojoebeaakfhgeapmmb" rel="noopener">דף התוסף בחנות של כרום</a> ולוחצים „הוספה ל-Chrome”. התוכנה מתחברת לתוסף לבד.</p></details>
         <details><summary>האם התוכנה חינמית?</summary><p>כן. התוכנה חינמית לגמרי, בלי מנוי ובלי תשלום.</p></details>
@@ -774,9 +811,23 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
     <div class="wrap">
       <div class="head-c"><h2>צריכים עזרה?</h2><p class="intro">לפני שליחת דיווח, כדאי לבדוק שאתם משתמשים בגרסה העדכנית.</p></div>
       <div class="support-grid">
-        <article class="card"><h3>הורדה נתקעת או נכשלת</h3><p>בתוכנה פתחו את בדיקת המערכת, העתיקו את הדוח וציינו את הפעולה שלא הצליחה. בדקו שאין בדוח סיסמאות, אסימוני גישה או פרטים אישיים שאינכם רוצים למסור.</p><a class="ghost" href="mailto:moridhashirim@gmail.com?subject=Morid%20-%20Support">שליחת דיווח במייל</a></article>
+        <article class="card"><h3>הורדה נתקעת או נכשלת</h3><p>בתוכנה פתחו את בדיקת המערכת, העתיקו את הדוח וציינו את הפעולה שלא הצליחה. בדקו שאין בדוח סיסמאות, אסימוני גישה או פרטים אישיים שאינכם רוצים למסור.</p><a class="ghost" href="#supportRequest">הכנת פנייה לתמיכה</a></article>
         <article class="card"><h3>מדריכים ועדכונים</h3><p>עזרה בהתקנה, בעדכון, ברשתות מסוננות ובתוסף לכרום.</p><a class="ghost" href="#guides">פתיחת המדריכים</a></article>
       </div>
+      <div class="support-form" id="supportRequest" hidden>
+        <h3>הכנת פנייה לתמיכה</h3>
+        <p>בחרו את סוג התקלה ותארו מה קרה. אפשר להעתיק את הפנייה או לפתוח אותה בתוכנת הדואר שלכם.</p>
+        <form id="supportForm" novalidate>
+          <label for="supportTopic">סוג הפנייה</label>
+          <select id="supportTopic"><option>הורדה נתקעת או נכשלת</option><option>התקנה או עדכון</option><option>תוסף לכרום</option><option>רשת מסוננת</option><option>שאלה או הצעת שיפור</option></select>
+          <label for="supportDetails">מה קרה? (לא חובה)</label>
+          <textarea id="supportDetails" rows="4" maxlength="1500" placeholder="מה ניסיתם לעשות? מה הופיע בתוכנה?"></textarea>
+          <div class="actions"><a id="supportMail" class="btn" href="mailto:moridhashirim@gmail.com?subject=Morid%20-%20Support">פתיחת טיוטה במייל</a><button type="button" id="supportCopy" class="small-action">העתקת נוסח הפנייה</button></div>
+          <p class="form-status" id="supportStatus" role="status"></p>
+          <p class="privacy-note">הטופס פועל במכשיר שלכם בלבד. דבר אינו נשלח אוטומטית. אל תצרפו סיסמאות או מידע פרטי.</p>
+        </form>
+      </div>
+      <noscript><p><a href="mailto:moridhashirim@gmail.com?subject=Morid%20-%20Support">פנייה לתמיכה במייל</a></p></noscript>
       <div id="websiteNotices" hidden aria-live="polite"></div>
     </div>
   </section>
@@ -791,18 +842,18 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
         <article class="download-choice">
           <h3>התקנה מלאה</h3><p>למחשב חדש או להתקנה ראשונה.</p>
           <a class="btn dl-link" href="https://github.com/hanyna/morid/releases/download/v10.17/morid_setup_10.17.exe"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>הורדת מתקין</a>
-          <span id="installerSize" class="download-meta" hidden></span>
+          <span id="installerSize" class="download-meta">57.76 MB</span>
         </article>
         <article class="download-choice">
           <h3>עדכון לגרסה <span class="ver-n">10.17</span></h3><p>למי שהתוכנה כבר מותקנת במחשב.</p>
           <a class="btn secondary-download update-link" href="https://github.com/hanyna/morid/releases/download/v10.17/morid_update_10.17.exe"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>הורדת עדכון</a>
-          <span id="updateSize" class="download-meta" hidden></span>
+          <span id="updateSize" class="download-meta">43.46 MB</span>
         </article>
       </div>
       <p class="download-meta">גרסה <b class="ver-n">10.17</b> · <bdi dir="ltr">Windows 10 / 11</bdi> · עברית</p>
-      <p id="downloadStats" class="download-meta" hidden></p>
+      <p id="downloadStats" class="download-meta" hidden></p><p id="releaseStatus" class="release-status" role="status">קישורי ההורדה הרשמיים זמינים גם אם נתוני השרת לא נטענו.</p>
       <p><a class="release-link" href="https://github.com/hanyna/morid/releases/tag/v10.17">פרטי הגרסה והקבצים הרשמיים ב-GitHub</a></p>
-      <details class="checks"><summary>אימות הקבצים (SHA-256)</summary><p>להשוואה מול הקבצים שהורדתם מהמקור הרשמי:</p><div>מתקין <code id="installerHash" dir="ltr">aea3e966c149511de1959ed6d6057ac86aa65da74c0915d66125f4902de571fe3</code></div><div>עדכון <code id="updateHash" dir="ltr">ab74c9aef63b5cba5ed5c503f2ffc812849119b8da89da33d67776b824ac02d7</code></div></details>
+      <details class="checks"><summary>אימות הקבצים (SHA-256)</summary><p>להשוואה מול הקבצים שהורדתם מהמקור הרשמי:</p><div class="hash-row"><header><span>מתקין</span><button type="button" class="small-action hash-copy" data-copy="installerHash" hidden>העתקה</button></header><code id="installerHash" dir="ltr">aea3e966c149511de1959ed6d6057ac86a65da74c0915d66125f4902de571fe3</code></div><div class="hash-row"><header><span>עדכון</span><button type="button" class="small-action hash-copy" data-copy="updateHash" hidden>העתקה</button></header><code id="updateHash" dir="ltr">ab74c9aef63b5cba5ed5c503f2ffc812849119b8da89da33d67776b824ac02d7</code></div><p class="help-count" id="hashStatus" role="status"></p></details>
       <p class="warn"><b>בדיקת אבטחה:</b> הורידו רק ממאגר הגרסאות הרשמי. במקרה שאזהרת אבטחה אינה צפויה או שהקובץ אינו תואם לערך האימות, אל תפעילו אותו ופנו לתמיכה.</p>
     </div>
   </section>
@@ -811,7 +862,7 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
 <footer>
   <div class="wrap">
     <span>© מוריד השירים, <span dir="ltr">LANDESBERG</span>. כל הזכויות שמורות. · <a href="mailto:hanynalandesberg@gmail.com" dir="ltr">hanynalandesberg@gmail.com</a></span>
-    <span>יש להוריד רק תוכן שמותר להוריד ולהשתמש בו.</span>
+    <span>יש להוריד רק תוכן שמותר להוריד ולהשתמש בו. · <a href="https://hanyna.github.io/morid/privacy.html">מדיניות פרטיות</a></span>
     <span><a href="https://hanyna.github.io/morid/madrich/">מדריכים</a> · <a href="https://hanyna.github.io/morid/madrich/netfree/">הורדה בנטפרי</a> · <a href="https://hanyna.github.io/morid/madrich/playlist/">פלייליסט שלם</a> · <a href="https://hanyna.github.io/morid/madrich/mp3/">שיר ל-MP3</a> · <a href="https://hanyna.github.io/morid/madrich/ringtone/">רינגטון משיר</a> · <a href="https://hanyna.github.io/morid/madrich/chasidi/">שירים חסידיים</a> · <a href="https://hanyna.github.io/morid/madrich/shiurim/">שיעורי תורה</a> · <a href="https://hanyna.github.io/morid/madrich/nagan/">שירים לנגן</a> · <a href="https://hanyna.github.io/morid/madrich/3gp/">טלפון כשר (3GP)</a></span>
   </div>
 </footer>
@@ -833,6 +884,7 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
     if(!v || typeof v.version!=="string" || !/^\d+\.\d+(?:\.\d+)?$/.test(v.version))return;
     var ver=v.version;
     if(v.installer!==expectedUrl(ver,"setup") || v.update!==expectedUrl(ver,"update") || v.page!=="https://github.com/hanyna/morid/releases/tag/v"+ver)return;
+    if(currentVersion!==ver){["installerSize","updateSize","downloadStats"].forEach(function(id){document.getElementById(id).hidden=true;});}
     currentVersion=ver; setText(".ver-n",ver); setLink(".dl-link",v.installer);setLink(".update-link",v.update);setLink(".release-link",v.page);
     var changes=document.getElementById("releaseChanges");
     if(changes && Array.isArray(v.changes) && v.changes.length && v.changes.every(function(t){return typeof t==="string";})){
@@ -844,19 +896,24 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
     });
   }
   function showStats(info){
-    if(!info || info.version!==currentVersion || !info.assets)return;
+    if(!info || info.version!==currentVersion || !info.assets)return false;
     ["installer","update"].forEach(function(k){
       var a=info.assets[k],el=document.getElementById(k+"Size");
       if(a && Number.isFinite(a.size) && a.size>0){el.textContent=(a.size/1000000).toFixed(2)+" MB";el.hidden=false;}
     });
     var a=info.assets.installer,b=info.assets.update;
-    if(a && b && Number.isInteger(a.downloads) && Number.isInteger(b.downloads) && a.downloads>=0 && b.downloads>=0){
-      var stats=document.getElementById("downloadStats");stats.textContent="הורדות קובצי הגרסה לפי GitHub: "+(a.downloads+b.downloads).toLocaleString("he-IL");stats.hidden=false;
-    }
+    if(!a || !b || !Number.isSafeInteger(a.downloads) || !Number.isSafeInteger(b.downloads) || a.downloads<0 || b.downloads<0)return false;
+    var stats=document.getElementById("downloadStats");
+    stats.textContent="הורדות קובצי הגרסה לפי GitHub: "+(a.downloads+b.downloads).toLocaleString("he-IL");
+    var split=document.createElement("span");split.className="count-split";split.textContent="הורדות מתקין: "+a.downloads.toLocaleString("he-IL")+" · הורדות עדכון: "+b.downloads.toLocaleString("he-IL");
+    stats.append(split);stats.hidden=false;
+    var status=document.getElementById("releaseStatus");status.textContent="הנתונים התקבלו ממאגר הגרסאות הרשמי (הורדות קבצים, לא מספר משתמשים).";
+    if(info.fetchedAt && !isNaN(Date.parse(info.fetchedAt))){status.textContent+=" · עודכן "+new Date(info.fetchedAt).toLocaleDateString("he-IL",{timeZone:"Asia/Jerusalem"});}
+    return true;
   }
   function showNotices(items){
-    if(!Array.isArray(items)||!items.length)return;
-    var area=document.getElementById("websiteNotices");
+    if(!Array.isArray(items))return;
+    var area=document.getElementById("websiteNotices");area.replaceChildren();
     items.slice(0,5).forEach(function(n){
       if(!n || typeof n.title!=="string" || typeof n.body!=="string")return;
       var box=document.createElement("article");box.className="notice-card";var h=document.createElement("h3");h.textContent=n.title;
@@ -864,19 +921,44 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
     });
     area.hidden=!area.children.length;
   }
-  function getJson(url){return fetch(url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw Error("unavailable");return r.json();});}
-  getJson("version.json").then(syncRelease).catch(function(){}).finally(function(){
-    // The canonical GitHub Pages site reads the public Vercel backend; Vercel itself uses a same-origin API.
+  function getJson(url){
+    var c=new AbortController(),t=setTimeout(function(){c.abort();},8000);
+    return fetch(url,{cache:"no-cache",signal:c.signal}).then(function(r){if(!r.ok)throw Error("unavailable");return r.json();}).finally(function(){clearTimeout(t);});
+  }
+  function releaseFallback(){
+    return getJson("https://api.github.com/repos/hanyna/morid/releases/latest").then(function(rel){
+      if(!rel || rel.draft || rel.prerelease || !Array.isArray(rel.assets))return false;
+      var out={version:String(rel.tag_name||"").replace(/^v/,""),assets:{},fetchedAt:new Date().toISOString()};
+      ["installer","update"].forEach(function(k){var name="morid_"+(k==="installer"?"setup":"update")+"_"+out.version+".exe";var a=rel.assets.find(function(x){return x.name===name;});if(a)out.assets[k]={size:a.size,downloads:a.download_count};});
+      return showStats(out);
+    }).catch(function(){return false;});
+  }
+  getJson("version.json").then(syncRelease).catch(function(){}).then(function(){
     var infoUrl=location.hostname==="hanyna.github.io"?"https://morid-website-preview.vercel.app/api/website-info":"api/website-info";
-    getJson(infoUrl).then(function(info){showStats(info);showNotices(info.notices);}).catch(function(){
-      getJson("https://api.github.com/repos/hanyna/morid/releases/latest").then(function(rel){
-        if(!rel || !Array.isArray(rel.assets))return;
-        var out={version:String(rel.tag_name||"").replace(/^v/,""),assets:{}};
-        ["installer","update"].forEach(function(k){ var name="morid_"+(k==="installer"?"setup":"update")+"_"+out.version+".exe";var a=rel.assets.find(function(x){return x.name===name;});if(a)out.assets[k]={size:a.size,downloads:a.download_count};});
-        showStats(out);
-      }).catch(function(){});
-    });
+    return getJson(infoUrl).then(function(info){if(!info)return false;showNotices(info.notices);return showStats(info);}).catch(function(){return false;}).then(function(ok){if(!ok)return releaseFallback();return true;});
   });
+
+  // Search, support and hash copying run locally without collecting information.
+  function normalize(text){return text.normalize("NFKD").replace(/[\u0591-\u05C7]/g,"").toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu," ").trim();}
+  function initSearch(id,selector){
+    var box=document.getElementById(id+"SearchBox"),input=document.getElementById(id+"Search"),clear=document.getElementById(id+"Clear"),counter=document.getElementById(id+"Count"),empty=document.getElementById(id+"Empty"),items=Array.from(document.querySelectorAll(selector));
+    box.hidden=false;
+    var records=items.map(function(el){return {el:el,text:normalize(el.textContent)};});
+    function filter(){var words=normalize(input.value).split(/\s+/).filter(Boolean),count=0;records.forEach(function(item){var visible=words.every(function(w){return item.text.includes(w);});item.el.hidden=!visible;if(visible)count++;});counter.textContent=count+" מתוך "+items.length+" תוצאות";empty.hidden=count!==0;}
+    input.addEventListener("input",filter);clear.addEventListener("click",function(){input.value="";filter();input.focus();});filter();
+  }
+  initSearch("guide","#guideResults > li");initSearch("faq","#faqResults > details");
+  async function copyText(text){
+    if(navigator.clipboard && isSecureContext){try{await navigator.clipboard.writeText(text);return true;}catch(e){}}
+    var t=document.createElement("textarea");t.value=text;t.style.position="fixed";t.style.opacity="0";document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy");}catch(e){}t.remove();return ok;
+  }
+  document.querySelectorAll(".hash-copy").forEach(function(btn){btn.hidden=false;btn.addEventListener("click",async function(){var val=document.getElementById(btn.dataset.copy).textContent;if(!/^[a-f0-9]{64}$/i.test(val)){document.getElementById("hashStatus").textContent="ערך האימות אינו זמין.";return;}var ok=await copyText(val);document.getElementById("hashStatus").textContent=ok?"ערך האימות הועתק.":"לא ניתן להעתיק אוטומטית. סמנו והעתיקו את הערך."});});
+  var form=document.getElementById("supportForm"),topic=document.getElementById("supportTopic"),details=document.getElementById("supportDetails"),mail=document.getElementById("supportMail"),copy=document.getElementById("supportCopy"),status=document.getElementById("supportStatus");
+  document.getElementById("supportRequest").hidden=false;
+  function supportBody(){return "שלום,\r\n\r\nנושא: "+topic.value+"\r\nגרסה: "+currentVersion+"\r\n\r\nתיאור התקלה: "+(details.value.trim()||"") +"\r\n\r\nבדיקת מערכת (אם קיימת):\r\n\r\nתודה.";}
+  function updateMail(){mail.href="mailto:moridhashirim@gmail.com?subject="+encodeURIComponent("מוריד השירים — "+topic.value)+"&body="+encodeURIComponent(supportBody());}
+  form.addEventListener("submit",function(e){e.preventDefault();});form.addEventListener("input",updateMail);mail.addEventListener("click",updateMail);updateMail();
+  copy.addEventListener("click",async function(){status.textContent=await copyText(supportBody())?"נוסח הפנייה הועתק. אפשר להדביק אותו במייל.":"לא ניתן להעתיק אוטומטית. אפשר לפתוח טיוטה במייל.";});
 
   // Mobile menu closes on selection and Escape.
   var mobileMenu=document.querySelector(".mobile-nav");
@@ -885,13 +967,7 @@ dialog.lb button{position:absolute;top:10px;inset-inline-end:10px;width:40px;hei
   var top = document.getElementById('top');
   addEventListener('scroll', function(){ top.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
 
-  // סרטון הסיור: מתחיל לנגן רק כשמגיעים אליו בגלילה, ונעצר כשיוצאים ממנו
-  var tour = document.querySelector('.tour-v');
-  if (tour && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    new IntersectionObserver(function(es){ es.forEach(function(e){
-      if (e.isIntersecting) { var pr = tour.play(); if (pr && pr.catch) pr.catch(function(){}); } else { tour.pause(); }
-    }); }, {threshold:.5}).observe(tour);
-  }
+  // The tour plays only when the visitor chooses Play.
 
   // כניסה עדינה של קטעים
   var items = document.querySelectorAll('.reveal');
